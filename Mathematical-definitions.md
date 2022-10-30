@@ -98,15 +98,26 @@ M_3 = \left(
 \right).
 $$
 
-##
+## Definition of $B$ as a function $V\times V \to [0,1)$
 
-Altogether, this encodes the matrix $B$ as a function $V\times V \to (0,1)$, where $([i],[i'])$ is assigned the weight above if the edge exists, and zero otherwise.
+Altogether, this encodes the matrix $B$ as a function $V\times V \to [0,1)$, where $B([i],[i'])$ equals the weight above if the edge $([i],[i'])$ exists in $G$, and zero otherwise.
 
-Matrix multiplication can be defined canonically without explicit indexing. In any case, one has that the $([i],[i'])$th entry of $B^n$ is the sum over all paths of length $n$ in $G$, of the product of the edge weights of the $n$ edges comprising the path.
+Matrix multiplication can be defined canonically without explicit indexing: i.e., for $C,D:V\times V \to \mathbb R$, the matrix product $C\cdot D$ is defined by
 
-One such component is of interest, namely between $([i_{\text{entry}}],[i_{\text{exit}}])$ for $i_\text{entry} \in \{1}\times\{3\}^m$
+$$ (C\cdot D)([i],[i']) = \sum_{[j]\in V} C([i],[j]) D([j],[i']).$$
 
+In any case, one has that the $([i],[i'])$th entry of the $n$th power of $B$, $B^n$, is the sum over all edge paths of length $n$ in $G$ from $[i]$ to $[i']$, of the product of the edge weights of the $n$ comprising edges, and therefore the sum
 
+$$ \sum_{k=1}^\infty B^n([i],[i']) = \left(\sum_{k=1}^\infty B^n\right)([i],[i'])$$
+
+as the corresponding sum over edge paths of any length from $[i]$ to $[i']$.
+
+One such component is of interest, namely the $([i_\text{entry}],[i_\text{exit}])$ entry, where
+
+- $i_\text{entry} \in \{1}\times\{3\}^m$, and
+- $i_\text{exit} \in \{1\}^m \times \{3\}^m$.
+
+and for a matrix $M: V \times V \to \mathbb R$, we define $g(M)$ to be this entry, i.e., $M([i_\text{entry}],[i_\text{exit}])$.
 
 
 
