@@ -28,11 +28,87 @@ Since (the definitions of) $f_1$ and $f_2$ are strictly decreasing, it suffices 
 
 # The matrix $B$ and the coordinate function $g$.
 
-One can consider the matrix $B$ to be the weighted adjacency matrix of the directed graph $G$, whose vertices are given by equivalence classes 
+One can consider the matrix $B$ to be the weighted adjacency matrix of the directed graph $G$
 
-$$ \frac{(\{1,2,3\})^{m+1} \setminus \{1\}^m\cup\{2\}^m\cup\{3\}^m}{S^3},$$
+## Vertices of $G$
+
+whose vertices are given by equivalence classes (denoted here using square brackets).
+
+$$ V = \frac{(\{1,2,3\})^{m+1} \setminus (1)^{m+1}\cup(2)^{m+1}\cup(3)^{m+1}}{S^3},$$
 
 where the action of $S^3 = \text{Sym}\{1,2,3\}$ here is the coordinate-wise application:
 
-$$ \sigma \cdot (i_1,\ldots, i_{m+1}) = (\sigma(i_1),\ldots, \sigma(i_{m+1}))$$
+$$ \sigma \cdot (x_1,\ldots, x_{m+1}) = (\sigma(x_1),\ldots, \sigma(x_{m+1})).$$
+
+(Here intended to make use of the S^3-symmetries inherent in the Rauzy gasket.)
+
+**Note**: One can show that each orbit is of order 6, and so there are $\frac{3^{m-1}-3}{6} = \frac{3^m-1}{2}$ such classes or vertices.
+
+We choose representatives of this class to be given by tuples of the form $(1,1,\ldots,1,3,x_1,\ldots,x_k)$, i.e., those tuples whose first entry is a 1 and whose the first non-1 entry is a 3 (note there is one entry for which $k=0$). Call this the *standard representative of the class*.
+
+## Edges of $G$
+
+Each vertex in $G$ has three outgoing edges (with the exception of that represented by $i_{\text{exit}} \in \{1\}^m \times \{3\}$, which has none): for $j=1,2,3$, and classes $[i] \neq [i_{\text{exit}}]$ and $[i']$, we write
+
+$$ [i] \mapsto_j [i'] $$
+
+if
+
+- $i = (v_1,\ldots,v_{m+1}) = (1,\ldots,1,3,\ldots)$ is the standard representative of $[i]$ (assumed WLOG), and
+- $[i'] = [(j,v_1,\ldots,v_m)]$.
+
+Thereby, there is an edge from $[i]\neq[i_{\text{exit}}]$ to $[i']$ if and only if $[i] \mapsto_j [i']$. 
+
+## Edge weights of $G$
+
+If $[i] \mapsto_j [i']$ and $i = (v_1,\ldots,v_{m+1})$ is in standard representative of $[i]$, then we assign the weight of the edge $([i],[i'])$ to equal
+
+$$ w_j(i) = \max_{x \in \Delta_i} \left((2-x_j)^{-3\delta + \lambda(1-\delta)} \right)$$
+
+where $\Delta_i$ is the triangle whose vertices are given by the columns of the matrix product
+
+$$M_{v_1}M_{v_2}\cdots M_{v_{m+1}},$$
+
+normalised to have $l^1$ norm equal to 1 (i.e., divide each column by its total to get the vertex). 
+
+where the matrices are given by
+
+$$ M_1 = \left(
+\begin{array}{ccc}
+ 1 & 1 & 1 \\
+ 0 & 1 & 0 \\
+ 0 & 0 & 1 \\
+\end{array}
+\right),
+\qquad
+M_2 = \left(
+\begin{array}{ccc}
+ 1 & 0 & 0 \\
+ 1 & 1 & 1 \\
+ 0 & 0 & 1 \\
+\end{array}
+\right),
+\qquad
+M_3 = \left(
+\begin{array}{ccc}
+ 1 & 0 & 0 \\
+ 0 & 1 & 0 \\
+ 1 & 1 & 1 \\
+\end{array}
+\right).
+$$
+
+##
+
+Altogether, this encodes the matrix $B$ as a function $V\times V \to (0,1)$, where $([i],[i'])$ is assigned the weight above if the edge exists, and zero otherwise.
+
+Matrix multiplication can be defined canonically without explicit indexing. In any case, one has that the $([i],[i'])$th entry of $B^n$ is the sum over all paths of length $n$ in $G$, of the product of the edge weights of the $n$ edges comprising the path.
+
+One such component is of interest, namely between $([i_{\text{entry}}],[i_{\text{exit}}])$ for $i_\text{entry} \in \{1}\times\{3\}^m$
+
+
+
+
+
+
 
