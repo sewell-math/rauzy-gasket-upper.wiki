@@ -6,7 +6,7 @@ Fix $\lambda = \frac32 - \frac1{\sqrt3} = 0.9226\ldots$. For given $m \in \mathb
 
 1. a square matrix $B$ of size $\frac{3^m-1}2$, whose entries are rational numbers raised to the power $3\delta + \lambda(1-\delta)$;
 
-and independently of $m$, the values ($k \in \mathbb N$)
+and independently of $m$, the values (for $k \in \mathbb N$)
 
 2. $\displaystyle a_k = \left(\frac {k+1}{2k+1} \right)^{3\delta + \lambda (1-\delta)} + \frac 1 {8^\delta} \left(\frac {k+1}{2k+1} \right)^{\lambda (1-\delta)}$; and
 
