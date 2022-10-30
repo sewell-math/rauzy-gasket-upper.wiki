@@ -102,7 +102,7 @@ $$
 
 Altogether, this encodes the matrix $B$ as a function $V\times V \to [0,1)$, where $B([i],[i'])$ equals the weight above if the edge $([i],[i'])$ exists in $G$, and zero otherwise.
 
-Matrix multiplication can be defined canonically without explicit indexing: i.e., for $C,D:V\times V \to \mathbb R$, the matrix product $C\cdot D$ is defined by
+Matrix multiplication is defined canonically without numerical indexing: i.e., for $C,D:V\times V \to \mathbb R$, the matrix product $C\cdot D$ is given  by
 
 $$ (C\cdot D)([i],[i']) = \sum_{[j]\in V} C([i],[j]) D([j],[i']).$$
 
@@ -119,7 +119,4 @@ One such component is of interest, namely the $([i_\text{entry}],[i_\text{exit}]
 
 and for a matrix $M: V \times V \to \mathbb R$, we define $g(M)$ to be this entry, i.e., $M([i_\text{entry}],[i_\text{exit}])$.
 
-
-
-
-
+On the next page, we describe the enumeration $V \to \{1,2,...\frac{3^m-1}2\}$ which we use to define $B$ as an honest-to-god indexed matrix. In particular, we will have the convenient correspondences $[i_\text{exit}] \leftright arrow 1$ and $[i_\text{entry}] \leftright arrow \frac{3^m-1}2$.
