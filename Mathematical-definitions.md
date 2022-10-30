@@ -119,4 +119,4 @@ One such component is of interest, namely the $([i_\text{entry}],[i_\text{exit}]
 
 and for a matrix $M: V \times V \to \mathbb R$, we define $g(M)$ to be this entry, i.e., $M([i_\text{entry}],[i_\text{exit}])$.
 
-On the next page, we describe the enumeration $V \to \{1,2,...\frac{3^m-1}2\}$ which we use to define $B$ as an honest-to-god indexed matrix. In particular, we will have the convenient correspondences $[i_\text{exit}] \leftright arrow 1$ and $[i_\text{entry}] \leftright arrow \frac{3^m-1}2$.
+On the next page, we describe the enumeration $V \to \{1,2,...\frac{3^m-1}2\}$ which we use to define $B$ as an honest-to-god indexed matrix. In particular, we will have the convenient correspondences $[i_\text{exit}] \leftrightarrow 1$ and $[i_\text{entry}] \leftrightarrow \frac{3^m-1}2$.
