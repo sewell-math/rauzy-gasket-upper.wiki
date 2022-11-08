@@ -88,7 +88,7 @@ e.g., `outgoingIndex[3,{1,2}]` returns
 		Join[ Table[3,m-Length[#]-1], {1}, Most[#]/.{1->3,3->1}     ]
 	}&[list]
 
-###  The matrices `m1`, `m2` and `m3`, and 
+###  The matrices `m1`, `m2` and `m3`
 
 We simply encode `m1`, `m2`, `m3` and `M1[n]` as the matrices $M_1$, $M_2$, $M_3$ and $M_1^n$ respectively (in the syntax of Mathematica, as a list of lists, where the inner lists are considered rows):
 
@@ -204,11 +204,13 @@ and multiply by the factor $(-1)^{\frac12(3^m+1)}$, to give the required element
 
 # The sum f_2(δ) — `tailSum[m,δ]`
 
-Here, we simply calculate the other factor, 
+Here, we simply calculate, from the same inputs, the factor 
 
-$$f_2(δ),$$ 
+$$ f_2(\delta) = \sum_{k=m}^\infty a_k \prod_{j=1}^{m-1} b_j = (m+2)^{3\delta + \lambda(1-\delta)} = \sum_{k=m}^\infty \left(\frac{k+1}{(k+2)(2k+1)}\right)^{3\delta + \lambda(1-\delta)} + 8^{-\delta} \left(\frac{k+1}{2k+1}\right)^\lambda(1-\delta)}(k+2)^{3\delta + \lambda(1-\delta)}}.$$
 
 using `NSum` to estimate the value.
 
-    tailSum[m_,δ_]:=(m+2)^(3δ+λ(1-δ)) NSum[((k+1)/((k+2)(2k+1)))^(3δ+λ(1-δ))+2^(-3δ) ((k+1)/(2k+1))^(λ(1-δ)) (k+2)^(-3δ-λ(1-δ)), {k,m,\[Infinity]}]
+**Code**
+
+    tailSum[m_,δ_]:=(m+2)^(3δ+λ(1-δ)) NSum[((k+1)/((k+2)(2k+1)))^(3δ+λ(1-δ))+2^(-3δ) ((k+1)/(2k+1))^(λ(1-δ)) (k+2)^(-3δ-λ(1-δ)), {k,m,∞}]
 
