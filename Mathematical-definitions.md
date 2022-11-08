@@ -34,9 +34,9 @@ One can consider the matrix $B$ to be the weighted adjacency matrix of the direc
 
 whose vertices are given by equivalence classes (denoted here using square brackets).
 
-$$ V = \frac{(\{1,2,3\})^{m+1} \setminus (1)^{m+1}\cup(2)^{m+1}\cup(3)^{m+1}}{S^3},$$
+$$ V = \frac{(\\{1,2,3\\})^{m+1} \setminus \\{1\\}^{m+1}\cup\\{2\\}^{m+1}\cup\\{3\\}^{m+1}}{S^3},$$
 
-where the action of $S^3 = \text{Sym}\{1,2,3\}$ here is the coordinate-wise application:
+where the action of $S^3 = \text{Sym}\\{1,2,3\\}$ here is the coordinate-wise application:
 
 $$ \sigma \cdot (x_1,\ldots, x_{m+1}) = (\sigma(x_1),\ldots, \sigma(x_{m+1})).$$
 
@@ -48,7 +48,7 @@ We choose representatives of this class to be given by tuples of the form $(1,1,
 
 ## Edges of $G$
 
-Each vertex in $G$ has three outgoing edges (with the exception of that represented by $i_{\text{exit}} \in \{1\}^m \times \{3\}$, which has none): for $j=1,2,3$, and classes $[i] \neq [i_{\text{exit}}]$ and $[i']$, we write
+Each vertex in $G$ has three outgoing edges (with the exception of that represented by $i_{\text{exit}} \in \\{1\\}^m \times \\{3\\}$, which has none): for $j=1,2,3$, and classes $[i] \neq [i_{\text{exit}}]$ and $[i']$, we write
 
 $$ [i] \mapsto_j [i'] $$
 
@@ -114,9 +114,9 @@ as the corresponding sum over edge paths of any length from $[i]$ to $[i']$.
 
 One such component is of interest, namely the $([i_\text{entry}],[i_\text{exit}])$ entry, where
 
-- $i_\text{entry} \in \{1}\times\{3\}^m$, and
-- $i_\text{exit} \in \{1\}^m \times \{3\}^m$.
+- $i_\text{entry} \in \\{1\\}\times\\{3\\}^m$, and
+- $i_\text{exit} \in \\{1\\}^m \times \\{3\\}^m$.
 
 and for a matrix $M: V \times V \to \mathbb R$, we define $g(M)$ to be this entry, i.e., $M([i_\text{entry}],[i_\text{exit}])$.
 
-On the next page, we describe the enumeration $V \to \{1,2,...\frac{3^m-1}2\}$ which we use to define $B$ as an honest-to-god indexed matrix. In particular, we will have the convenient correspondences $[i_\text{exit}] \leftrightarrow 1$ and $[i_\text{entry}] \leftrightarrow \frac{3^m-1}2$.
+On the next page, we describe the enumeration $V \to \\{1,2,...,\frac{3^m-1}2\\}$ which we use to define $B$ as an honest-to-god indexed matrix. In particular, we will have the convenient correspondences $[i_\text{exit}] \leftrightarrow 1$ and $[i_\text{entry}] \leftrightarrow \frac{3^m-1}2$.
