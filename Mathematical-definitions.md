@@ -28,23 +28,25 @@ Since (the definitions of) $f_1$ and $f_2$ are strictly decreasing, it suffices 
 
 # The matrix $B$ and the coordinate function $g$.
 
-One can consider the matrix $B$ to be the weighted adjacency matrix of the directed graph $G$
+One can consider the matrix $B$ to be the weighted adjacency matrix of the directed graph $G$,
 
 ## Vertices of $G$
 
-whose vertices are given by equivalence classes (denoted here using square brackets).
+whose vertices are given by equivalence classes (denoted here using square brackets) in
 
-$$ V = \frac{(\\{1,2,3\\})^{m+1} \setminus \\{1\\}^{m+1}\cup\\{2\\}^{m+1}\cup\\{3\\}^{m+1}}{S^3},$$
+$$ V = \frac{\\{1,2,3\\}^{m+1} \setminus \\{1\\}^{m+1}\cup\\{2\\}^{m+1}\cup\\{3\\}^{m+1}}{S^3},$$
 
-where the action of $S^3 = \text{Sym}\\{1,2,3\\}$ here is the coordinate-wise application:
+where the permutation group $S^3 = \text{Sym}\\{1,2,3\\}$ acts coordinate-wise:
 
-$$ \sigma \cdot (x_1,\ldots, x_{m+1}) = (\sigma(x_1),\ldots, \sigma(x_{m+1})).$$
+$$ \sigma \cdot (v_1,\ldots, v_{m+1}) = (\sigma(v_1),\ldots, \sigma(v_{m+1})).$$
 
-(Here intended to make use of the S^3-symmetries inherent in the Rauzy gasket.)
+(This is intended to make use of the $S^3$-symmetries inherent in the Rauzy gasket.)
 
 **Note**: One can show that each orbit is of order 6, and so there are $\frac{3^{m-1}-3}{6} = \frac{3^m-1}{2}$ such classes or vertices.
 
-We choose representatives of this class to be given by tuples of the form $(1,1,\ldots,1,3,x_1,\ldots,x_k)$, i.e., those tuples whose first entry is a 1 and whose the first non-1 entry is a 3 (note there is one entry for which $k=0$). Call this the *standard representative of the class*.
+We choose representatives of this class to be given by tuples of the form $(1,1,\ldots,1,3,v_1,\ldots,v_k)$, i.e., those tuples whose first entry is a 1 and whose the first non-1 entry is a 3. Call this the *standard representative of the class*.
+
+Note that there is one entry where $k=0$, i.e., $i_\text{exit} = (1,1,\ldots,1,3) \in \\{1\\}^m \times \\{3\\}$
 
 ## Edges of $G$
 
@@ -57,7 +59,7 @@ if
 - $i = (v_1,\ldots,v_{m+1}) = (1,\ldots,1,3,\ldots)$ is the standard representative of $[i]$ (assumed WLOG), and
 - $[i'] = [(j,v_1,\ldots,v_m)]$.
 
-Thereby, there is an edge from $[i]\neq[i_{\text{exit}}]$ to $[i']$ if and only if $[i] \mapsto_j [i']$. 
+Thereby, we define that the edge $([i],[i'])$, i.e., from $[i]\neq[i_{\text{exit}}]$ to $[i']$, exists if and only if $[i] \mapsto_j [i']$. 
 
 ## Edge weights of $G$
 
