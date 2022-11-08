@@ -36,7 +36,7 @@ A positive integer `m`.
 
 **Output:**
 
-A list consisting of all tuples of size $k: 1\leq k \leq m-1$ in $$, representing all classes/vertices _except_ $[i_\text{exit}]$ in $V$:
+A list consisting of all tuples of size $k: 1\leq k \leq m-1$ in 1s, 2s and 3s, representing all classes/vertices _except_ $[i_\text{exit}]$ in $V$:
 
 e.g., `nodes[3]` returns
 
@@ -142,7 +142,7 @@ E.g., `{Table[1+FromDigits[#, 3], 3], outgoingIndices[2, #], maxima[2, #]} &` ap
 
 `{{2, 2, 2}, {1, 3, 2}, {3/4, 7/13, 5/8}}`
 
-- Second, Applying `Transpose` to this list (or matrix) this produces a length list whose elements are of the form `{index_1,index_2,value}`, e.g.,
+- Second, applying `Transpose` to this list (or matrix) this produces a length list whose elements are of the form `{index_1,index_2,value}`, e.g.,
 
 `{{2, 1, 3/4}, {2, 3, 7/13}, {2, 2, 5/8}}`
 
@@ -152,35 +152,44 @@ in the previous example. The jth element of this latest list comprises
 2. the index of $[i']$ where $[i]\mapsto_j[i']$ (1,3 and 2 respectively), and 
 3. the value (sans exponent) to be assigned to the $([i],[i']])$-component of $B$ (3/4,7/13 and 5/8 respectively).
 
-- Third, each of these innermost entries are transformed into an association using the function `{#1,#2}->#3^(3δ+λ(1-δ))&`, e.g., 
+- Third, each of these innermost entries are transformed into an _association_ using the function `{#1,#2}->#3^(3δ+λ(1-δ))&`. E.g., in the previous example, this returns the list
 
+    { {2, 1} ->  (3/4)^((3/2 - 1/Sqrt[3]) (1 - δ) + 3δ),
+      {2, 3} -> (7/13)^((3/2 - 1/Sqrt[3]) (1 - δ) + 3δ),
+      {2, 2} ->  (5/8)^((3/2 - 1/Sqrt[3]) (1 - δ) + 3 δ)
+    }
 
-
+-Finally, post-applying `Flatten` removes all of the external braces surrounding each association, giving the main argument of `SparseArray`.
 
 **Code:**
 
     λ = 3/2-1/Sqrt[3];
     B[m_,δ_] := SparseArray[{#1,#2}->#3^(3δ+λ(1-δ))&@@@Transpose@{Table[1+FromDigits[#,3],3],outgoingIndex[m,#],maxima[m,#]}&/@nodes[m]//Flatten,{(3^m-1)/2,(3^m-1)/2}]
 
-# The matrix sum f_1(δ) — `matrixSum[m,δ]`
+# The matrix sum $f_1(δ)$ — `matrixSum[m,δ]`
 
-Here we use
+Having defined `B`, we use
 
 $$\sum_{k=0}^\infty B^n = (I-B)^{-1}$$
 
 to calculate
 
-$$ \sum_{k=1}^\infty g(B^n) = g[(I-B)^{-1}] $$
+$$ f_1(\delta) = \sum_{k=1}^\infty g(B^n) = g[(I-B)^{-1}] $$
 
-(assuming the series converges), which we then express as the ratio of two determinants: the $(1,\frac{3^m-1}2)$st minor of (I-B), divided by the determinant of $I-B$.
+(this assumes the series converges, but the RHS evaluates to negative otherwise), which we then express as the ratio of two determinants: the $(1,\frac{3^m-1}2)$st minor of (I-B), divided by the determinant of $I-B$.
 
 **Input:**
 
-Integer `m` and Real `δ>0`.
+Integer `m` and Real `δ`, as before.
 
 **Output:**
 
-The value of $f_1(δ)$, using the previous functions.
+The value of $f_1(δ)$, using the function `B`:
+
+To the matrix $I - B$, we calculate the ratio 
+- whose numerator, `Det@Most@Transpose@Rest[#]/Det[#]` gives the determinant of the matrix minus its last column and first row, and 
+- whose denominator, `Det[#]` calculates the straight determinant; 
+and multiply by the factor $(-1)^{\frac12(3^m+1)}$, to give the required element of the inverse.
 
 **Code:**
 
@@ -192,4 +201,14 @@ The value of $f_1(δ)$, using the previous functions.
          &[IdentityMatrix[(3^m-1)/2]-Normal@B[m,δ]]
 
 
-# The polynomial sum f_2(δ) — `tailSum[m,δ]`
+
+# The sum f_2(δ) — `tailSum[m,δ]`
+
+Here, we simply calculate the other factor, 
+
+$$f_2(δ),$$ 
+
+using `NSum` to estimate the value.
+
+    tailSum[m_,δ_]:=(m+2)^(3δ+λ(1-δ)) NSum[((k+1)/((k+2)(2k+1)))^(3δ+λ(1-δ))+2^(-3δ) ((k+1)/(2k+1))^(λ(1-δ)) (k+2)^(-3δ-λ(1-δ)), {k,m,\[Infinity]}]
+
