@@ -116,8 +116,8 @@ as the corresponding sum over edge paths of any length from $[i]$ to $[i']$.
 
 One such component is of interest, namely the $([i_\text{entry}],[i_\text{exit}])$ entry, where
 
-- $i_\text{entry} \in \\{1\\}\times\\{3\\}^m$, and
-- $i_\text{exit} \in \\{1\\}^m \times \\{3\\}^m$.
+- $i_\text{entry} = (1,3,...,3) \in \\{1\\}\times\\{3\\}^m$, and
+- $i_\text{exit}  = (1,...,1,3) \in \\{1\\}^m \times \\{3\\}$.
 
 and for a matrix $M: V \times V \to \mathbb R$, we define $g(M)$ to be this entry, i.e., $M([i_\text{entry}],[i_\text{exit}])$.
 
