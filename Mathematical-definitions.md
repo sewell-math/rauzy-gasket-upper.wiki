@@ -22,7 +22,7 @@ $$ f_1(\delta) := \sum_{n=1}^\infty g(B^n) = g[(I-B)^{-1}],$$
 
 where $g(M)$ here denotes taking a particular (off-diagonal) entry in the matrix $M$ (made explicit in the next section), and
 
-$$ f_2(\delta) = \sum_{k=m}^\infty a_k \prod_{j=1}^{m-1} b_j.$$
+$$ f_2(\delta) = \sum_{k=m}^\infty a_k \prod_{j=1}^{m-1} b_j = (m+2)^{3\delta + \lambda(1-\delta)} = \sum_{k=m}^\infty \left(\frac{k+1}{(k+2)(2k+1)}\right)^{3\delta + \lambda(1-\delta)} + 8^{-\delta} \left(\frac{k+1}{2k+1}\right)^{\lambda(1-\delta)}(k+2)^{3\delta + \lambda(1-\delta)}.$$
 
 Since (the definitions of) $f_1$ and $f_2$ are strictly decreasing, it suffices to calculate $f_1(\delta)$ and $f_2(\delta)$ sufficiently accurately to determine the sign of $f_1(\delta)f_2(\delta)-1$.
 
