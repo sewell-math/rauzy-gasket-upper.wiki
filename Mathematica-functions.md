@@ -74,9 +74,9 @@ Integer `m` and a list `list` of length between `1` and `m-1` whose elements are
 
 List `{index_1,index_2,index_3}`, where `index_j` is the index (calculated using `1 + FromDigits`) of the class $[j,i_1,\ldots,i_m]$, where $(i_1,\ldots,i_{m+1})$ is the standard representative of the class represented by `list`, which is obtained by prepending $(1,...,1,3)\in\\{1\\}^{m-k}\times\\{3\\}$.
 
-That is, we take a $k$-tuple `{v_1,...,v_k}`, we prepend `{1,...,1,3}` to make `{1,...,1,3,v_1,...,v_k}`, an $(m+1)$-tuple, and then we put `j,1,...,1,3,v_1,...,v_{k-1}}` into standard form, and shorten it.
+That is, we take a $k$-tuple `{v_1,...,v_k}`, we prepend `{1,...,1,3}` to make `{1,...,1,3,v_1,...,v_k}`, an $(m+1)$-tuple, and then we put `j,1,...,1,3,v_1,...,v_{k-1}}` into standard form, and shorten it, before calculating its index.
 
-e.g., `outgoingIndex[3,{1,2}]` returns
+e.g., `outgoingIndices[3,{1,2}]` returns `{2, 10, 7}`.
 
 **Code:**
 
