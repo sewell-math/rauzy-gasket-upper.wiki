@@ -1,7 +1,7 @@
 Applying the code shared and explained here, we obtain the following values of $\delta_m$, to 4 decimal places.
 
 | m | δₘ | `tailSum[m,δₘ]` | `matrixSum[m,δₘ]` | `tailSum[m,δₘ] matrixSum[m,δₘ]` |  `tailSum[m,δₘ-0.0001]` | `matrixSum[m,δₘ-0.0001]` | `tailSum[m,δₘ-0.0001] matrixSum[m,δₘ--0.0001]` |
-| :=: | :=: | :=: | :=: | :=: |
+| :=: | :=: | :=: | :=: | :=: | :=: | :=: | :=: |
 | 1 | 0.8512 | 0.999805 | 1 | 0.999805 | 1.000002 | 1 | 1.000002 | 
 | 2 | 0.8285 | 1.14735 | 0.871278 | 0.99966 | 1.14761 | 0.87143 | 1.00006 | 
 | 3 | 0.7982 | 1.40332 | 0.712354 | 0.99966 | 1.40366 | 0.712636 | 1.0003 |
