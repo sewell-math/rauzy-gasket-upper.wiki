@@ -17,7 +17,7 @@ This wiki has four pages besides this one:
 3. The values we get (assuming all is well).
 4. Ideas to make these estimates "more rigorous".
 
-# What you could do (if you are so inclined)
+# What you can do (if you are so inclined)
 
 The ways you can contribute to this code should be quite clear, but we list them for completeness. We welcome any efforts in this direction.
 
