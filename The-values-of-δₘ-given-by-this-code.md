@@ -2,8 +2,6 @@ Applying the Mathematica code in this repository, we obtain the following values
 
 The first two columns are exact, found applying Newton's algorithm ad hoc. The rest of the entries show the computations, here rounded appropriately which together show (assuming the validity and accuracy of the code) that these values are correct.
 
-It also demonstrates the accuracy required in the end product is typically of the order of $10^{-4}$.
-
 | m | δₘ | `tailSum[m,δₘ]` | `matrixSum[m,δₘ]` | `tailSum[m,δₘ] matrixSum[m,δₘ]` |  `tailSum[m,δₘ-0.0001]` | `matrixSum[m,δₘ-0.0001]` | `tailSum[m,δₘ-0.0001] matrixSum[m,δₘ--0.0001]` |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | 1 | 0.8512 | 0.999805 | 1 | 0.999805 | 1.000002 | 1 | 1.000002 | 
