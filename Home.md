@@ -10,11 +10,12 @@ The intention here, to partly countenance the closed-source nature of Mathematic
 
 # Wiki contents 
 
+This wiki has four pages besides this one:
 
-1. the criterion we want to check and the mathematical definitions behind it,
-2. the Mathematica functions we define,
-3. the values we get (assuming all is well), and
-4. what could be done to make these estimates "more rigorous".
+1. The mathematical definitions/criterion we wish to encode/check.
+2. The Mathematica functions we define.
+3. The values we get (assuming all is well).
+4. Ideas to make these estimates "more rigorous".
 
 # What you could do (if you are so inclined)
 
