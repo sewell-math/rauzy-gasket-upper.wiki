@@ -1,4 +1,8 @@
-Applying the code shared and explained here, we obtain the following values of $\delta_m$, to 4 decimal places.
+Applying the Mathematica code in this repository, we obtain the following values of $\delta_m$, rounded up to four decimal places. further values are possible, but beyond the capabilities of the author's laptop.
+
+The first two columns are exact, found applying Newton's algorithm ad hoc. The rest of the entries show the computations, here rounded appropriately which together show (assuming the validity and accuracy of the code) that these values are correct.
+
+It also demonstrates the accuracy required in the end product is typically of the order of $10^{-4}$.
 
 | m | δₘ | `tailSum[m,δₘ]` | `matrixSum[m,δₘ]` | `tailSum[m,δₘ] matrixSum[m,δₘ]` |  `tailSum[m,δₘ-0.0001]` | `matrixSum[m,δₘ-0.0001]` | `tailSum[m,δₘ-0.0001] matrixSum[m,δₘ--0.0001]` |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -11,5 +15,3 @@ Applying the code shared and explained here, we obtain the following values of $
 | 7 | 0.7465 | 2.50811 | 0.398422 | 0.999285 | 2.50878 | 0.399042 | 1.00111 |
 | 8 | 0.7444 | 2.77659 | 0.359787 | 0.998981 |  2.77734 | 0.360473 | 1.00116 |
 | 9 | 0.7415 | 3.04236 | 0.328463 |  0.9993 |  3.04318 |  0.329212 |  1.00185 |
-
-
