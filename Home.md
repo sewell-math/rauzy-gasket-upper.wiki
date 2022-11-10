@@ -10,10 +10,25 @@ The intention here, to partly countenance the closed-source nature of Mathematic
 
 # Wiki contents 
 
-The planned pages to appear here will detail
 
-- the criterion we want to check and the mathematical definitions behind it,
-- the Mathematica functions we define,
-- the values we get (assuming all is well),
-- what could be done to make these estimates "more rigorous",
-- potential contributions that can be made.
+1. the criterion we want to check and the mathematical definitions behind it,
+2. the Mathematica functions we define,
+3. the values we get (assuming all is well), and
+4. what could be done to make these estimates "more rigorous".
+
+# What you could do (if you are so inclined)
+
+The ways you can contribute to this code should be quite clear, but we list them for completeness. We welcome any efforts in this direction.
+
+Mathematica-literate readers can
+
+1. scrutinise/examine the code,
+2. run the code on a more powerful computer to find δₘ for larger m (at least 10), or
+3. apply a rigorised form of the code (as explained on page 4) to confirm the estimates given on page 3.
+
+Others still can
+
+1. find errors in this wiki (or the preprint itself!); or
+2. translate this code into a resource efficient or open source programming language.
+
+Thank you for your kind attention!
