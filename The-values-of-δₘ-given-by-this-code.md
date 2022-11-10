@@ -1,6 +1,6 @@
 Applying the code shared and explained here, we obtain the following values of $\delta_m$, to 4 decimal places.
 
-| m | δₘ | `tailSum[m,δₘ]` | `matrixSum[m,δₘ]` | `tailSum[m,δₘ] matrixSum[m,δₘ]` | 
+| m | δₘ | $f_2(\delta)$ | $f_1(\delta)$ | $f_1(\delta)f_2(\delta)$ | 
 | :=: | :=: | :=: | :=: | :=: |
 | 1 | 0.8512 | 0.999805 | 1 | 0.999805 |
 | 2 | 0.8285 | 1.14735 | 0.871278 | 0.99966 |
